@@ -18,6 +18,16 @@
 - 文章结构与各模块职责
 - 完整文案或用户指定深度的文案版本
 
+### 原稿与改动对照（有原稿或修改任务时）
+
+内部逐项记录，交付时只突出影响用户判断的变化。表格可与图表目录合用。
+
+| 原稿位置或配图编号 | 必保事实、例子或意图 | 处理方式与理由 | 最终位置或对象 | 核对结果 |
+|---|---|---|---|---|
+| 章节、段落或图号 | 区分实测数据、定性描述与建议 | 沿用、润色、合并、定性替代、待核或按授权删减 | 标题、纵向区间或对象 ID | 已核对或缺口 |
+
+同一画面可承接多条建议，保留原编号。合并后逐条反查，未采集的数据不能填零。改稿记录内容基准、视觉基准、用户要求、保留项、联动调整原因及前后对照位置。缩略构图稿和跨段截图归入项目草稿。
+
 ### C. 数据来源总表
 
 每条关键数据列出：
@@ -76,7 +86,7 @@
 2. **发布副本**：需要平台发布时，从母版高质量缩放为 1080px 宽；不得用发布副本反向放大生成母版。
 3. **交付清单与 QA 记录**：写明尺寸、格式、文件大小、数据核验、100% 检查、200% 检查、接缝检查和视觉一致性结果。
 
-内部 4–6 个模块和单独视觉资产属于过程件，除非用户要求，不作为最终长图分开交付。最终成品必须是一张连续图片。
+各内部模块和单独视觉资产属于过程件，除非用户要求，不作为最终长图分开交付。最终成品必须是一张连续图片。
 
 ### 2. 母版要求
 
@@ -84,7 +94,7 @@
 - `width`: 优先 `2160px`。
 - `height`: 由正文、8–10 张图或实际内容量决定，不为凑固定高度压缩字号。
 - `scale`: `2x_master`。
-- `color`: 全部模块使用相同色彩空间和背景色值。
+- `color`: 全篇采用同一色彩空间，同一背景区域保持相同色值，保留设计指定的转场。
 - `text`: 标题、正文、关键数字、标签和来源在最终画布中以真实文字排版后再栅格导出。
 - `seams`: 无可见拼接缝、色差、边距跳变、字体跳变或内容截断。
 
@@ -103,7 +113,7 @@
 
 ```yaml
 output_mode: long_infographic
-status: READY
+status: NEEDS_REVIEW
 master:
   file: <name>_long_infographic_2x.png
   format: PNG
@@ -116,26 +126,33 @@ publish_copy:
   height_px: <actual>
   status: PROVIDED | NOT_REQUESTED
 modules:
-  count: <4-6 or actual>
+  count: <actual>
   delivery_role: INTERNAL_ONLY
 source_canvas:
   format: <actual editable format>
   status: PROVIDED | RETAINED | NOT_AVAILABLE
 layout_tool:
   name: <actual tool or workflow>
-  long_canvas_validation: PASS
+  long_canvas_validation: NOT_TESTED
   note: Canva target; record tested import route and actual object editability
 qa:
-  locked_data_check: PASS
-  style_lock_check: PASS
-  full_overview_check: PASS
-  original_100_percent_check: PASS
-  zoom_200_percent_check: PASS
-  seam_check: PASS
-  source_legibility_check: PASS
+  source_coverage: NOT_TESTED
+  revision_scope: NOT_TESTED
+  narrative_continuity: NOT_TESTED
+  asset_edges: NOT_TESTED
+  edit_groups: NOT_TESTED
+  locked_data_check: NOT_TESTED
+  style_lock_check: NOT_TESTED
+  full_overview_check: NOT_TESTED
+  original_100_percent_check: NOT_TESTED
+  zoom_200_percent_check: NOT_TESTED
+  seam_check: NOT_TESTED
+  source_legibility_check: NOT_TESTED
 ```
 
 ### 5. 长图 QA 证据
+
+只对已核实且有证据的项目标记 `PASS`。无对应任务才可写 `NOT_APPLICABLE` 并注明原因。必需项未测、失败或原稿缺口未解决时不标记 `READY`。
 
 交付说明必须明确记录：
 
@@ -146,7 +163,7 @@ qa:
 - 8–10 张图或实际图表中的锁定数字是否逐图复核。
 - 参考图是否仅按声明范围使用，未污染 `Visual Style Lock`。
 
-任何一项失败，将状态改为 `NEEDS_REVIEW`、`IMAGE_DATA_VALIDATION_FAILED` 或 `VISUAL_QA_FAILED`，返工后重新导出；不得只在说明中承认问题后仍标记 `READY`。
+任何一项失败，总状态改为 `NEEDS_REVIEW`。数据和视觉失败分别在对应质检记录中标注 `IMAGE_DATA_VALIDATION_FAILED` 或 `VISUAL_QA_FAILED`。返工后重新导出；不得只在说明中承认问题后仍标记 `READY`。
 
 ## SVG / 可画交付补充
 
@@ -162,7 +179,7 @@ qa:
 
 ```yaml
 workflow: ai_visual_svg_canva
-status: SOURCE_READY | AWAITING_CANVA_VALIDATION | READY | DELIVERED
+status: NOT_REQUESTED | SOURCE_READY | AWAITING_CANVA_VALIDATION | READY | DELIVERED
 svg_master:
   file: <actual file>
   text_objects: true
@@ -171,6 +188,10 @@ svg_master:
 canva:
   platform: canva.cn | canva.com
   design_url: <actual URL or not yet available>
+  canvas_px: <actual width x height>
+  downloaded_png_px: <measured width x height or NOT_TESTED>
+  compared_to_master: NOT_TESTED
+  restored_after_test: NOT_TESTED
   import_route: direct_svg | svg_assets_native_text | svg_native_pptx
   validation_date: <actual date or not tested>
 editability:
@@ -185,7 +206,7 @@ export:
   seam_check: PASS | FAIL | NOT_TESTED | NOT_REQUESTED
 ```
 
-母版可编辑、PPTX 对象可编辑和可画对象可编辑是三项独立事实，不能互相替代。只交付 PNG 不算完成 SVG / 可画可编辑交付；只交付多张模块也不算完成连续长图。账号或平台验证尚未完成时，保留源文件，报告 `AWAITING_CANVA_VALIDATION` 及具体待测项。
+母版可编辑、PPTX 对象可编辑和可画对象可编辑是三项独立事实，不能互相替代。只交付 PNG 不算完成 SVG / 可画可编辑交付；只交付多张模块也不算完成连续长图。只要求本地文件时平台状态记为 `NOT_REQUESTED`。要求可画且账号或平台验证尚未完成时，保留源文件，报告 `AWAITING_CANVA_VALIDATION` 及具体待测项。
 
 ## 其他形态的最小交付
 
