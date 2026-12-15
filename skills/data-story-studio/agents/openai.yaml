@@ -1,3 +1,4 @@
 interface:
   display_name: "数据叙事"
-  short_description: "按原稿制作连续数据长图，局部改稿保留原风格，支持分层 SVG 和可画验收"
+  short_description: "从原稿与真实数据到连续长图、H5 和分层 SVG，按需验证可画编辑与高清导出"
+  default_prompt: "用 $data-story-studio 按本次范围处理数据新闻，核对原稿与数据口径，设计清晰的叙事和图表，并检查最终画面。"
